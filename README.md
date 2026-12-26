@@ -1,6 +1,8 @@
 <h1 align="center"><img src="docs/cross.png" alt="✝" height="45"> Rosary CLI <img src="docs/cross.png" alt="✝" height="45"></h1>
 
-Pray the five decades of the Holy Rosary in your terminal. Each day, the program selects the mysteries for you and guides you from the Sign of the Cross through the closing prayers.
+Pray the Holy Rosary in your terminal. The mysteries are selected based on the day of the week. Press Enter to progress through the prayers and beads.
+
+Learning C as a hobby, something different as a 1st project and one I'll use myself. Open to feedback.
 
 <p align="center">
   <img src="docs/example.png" alt="Rosary CLI example" />
@@ -15,7 +17,7 @@ git clone https://github.com/LiamKenneth/rosary-cli.git
 cd rosary-cli
 ```
 
-You need a C compiler. The command below works with GCC and Clang, available on Linux and macOS.
+You need `make` and a C compiler. The Makefile uses `cc` by default, which is available with GCC or Clang on Linux and macOS.
 
 <details>
 <summary><strong>Need to install a compiler?</strong></summary>
@@ -24,13 +26,13 @@ You need a C compiler. The command below works with GCC and Clang, available on 
 
 ```sh
 sudo apt update
-sudo apt install gcc
+sudo apt install build-essential
 ```
 
 **Fedora**
 
 ```sh
-sudo dnf install gcc
+sudo dnf install gcc make
 ```
 
 **Windows PowerShell**
@@ -50,16 +52,36 @@ clang -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary.exe
 
 </details>
 
-**Build**
+Build and run the program:
 
 ```sh
-gcc -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary
+make
+./rosary
 ```
 
-**Run**
+To remove the compiled program:
 
 ```sh
+make clean
+```
+
+## Install on Termux
+
+Install Git, Clang, and Make, then clone and run Rosary CLI:
+
+```sh
+pkg install git clang make
+git clone https://github.com/LiamKenneth/rosary-cli.git
+cd rosary-cli
+make
 ./rosary
+```
+
+To run `rosary` from any directory, install the built program into Termux's executable directory:
+
+```sh
+install -m 755 rosary "$PREFIX/bin/rosary"
+rosary
 ```
 
 ## Project files
@@ -69,29 +91,6 @@ gcc -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary
 | `rosary.c` | Program entry point and prayer flow |
 | `prayers.c` / `prayers.h` | Prayer text, display and bead progress |
 | `mysteries.c` / `mysteries.h` | Mystery data and weekday selection |
-
-## Install on Termux
-
-Install Git and Clang in Termux, clone the repository, and compile the program:
-
-```sh
-pkg install git clang
-git clone https://github.com/LiamKenneth/rosary-cli.git
-cd rosary-cli
-clang -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary
-```
-
-Install it into Termux's executable directory so you can start it from any folder:
-
-```sh
-install -m 755 rosary "$PREFIX/bin/rosary"
-```
-
-Start praying with:
-
-```sh
-rosary
-```
 
 ## Daily mysteries
 
