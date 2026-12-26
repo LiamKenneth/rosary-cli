@@ -2,12 +2,23 @@
 
 Pray the five decades of the Holy Rosary in your terminal. Each day, the program selects the mysteries for you and guides you from the Sign of the Cross through the closing prayers.
 
+<p align="center">
+  <img src="docs/example.png" alt="Rosary CLI example" />
+</p>
+
 ## Quick start
 
-Download and extract the project, then open a terminal in the folder containing `rosary.c`. All you need to build it is GCC.
+Clone the repository and enter the project folder:
+
+```sh
+git clone https://github.com/LiamKenneth/rosary-cli.git
+cd rosary-cli
+```
+
+You need a C compiler. The command below works with GCC and Clang, available on Linux and macOS.
 
 <details>
-<summary><strong>Need to install GCC on Linux?</strong></summary>
+<summary><strong>Need to install a compiler?</strong></summary>
 
 **Ubuntu or Debian**
 
@@ -22,23 +33,65 @@ sudo apt install gcc
 sudo dnf install gcc
 ```
 
+**Windows PowerShell**
+
+Install LLVM (which includes Clang) with `winget`:
+
+```powershell
+winget install LLVM.LLVM
+```
+
+Close and reopen PowerShell so it picks up the updated PATH. Then use Clang to build and run:
+
+```powershell
+clang -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary.exe
+.\rosary.exe
+```
+
 </details>
 
-**Build once**
+**Build**
 
 ```sh
 gcc -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary
 ```
 
-**Run whenever you want to pray**
+**Run**
 
 ```sh
 ./rosary
 ```
 
-## Praying the Rosary
+## Project files
 
-<img src="docs/example.png" alt="Rosary CLI example" style="margin: 0 auto"/>
+| File | Purpose |
+| --- | --- |
+| `rosary.c` | Program entry point and prayer flow |
+| `prayers.c` / `prayers.h` | Prayer text, display and bead progress |
+| `mysteries.c` / `mysteries.h` | Mystery data and weekday selection |
+
+## Install on Termux
+
+Install Git and Clang in Termux, clone the repository, and compile the program:
+
+```sh
+pkg install git clang
+git clone https://github.com/LiamKenneth/rosary-cli.git
+cd rosary-cli
+clang -std=c11 -Wall -Wextra rosary.c mysteries.c prayers.c -o rosary
+```
+
+Install it into Termux's executable directory so you can start it from any folder:
+
+```sh
+install -m 755 rosary "$PREFIX/bin/rosary"
+```
+
+Start praying with:
+
+```sh
+rosary
+```
 
 ## Daily mysteries
 
@@ -53,4 +106,4 @@ The program follows this weekly schedule using your computer’s local date.
 
 ---
 
-Based off this guide: https://www.reddit.com/r/Catholicism/comments/1khd8sn/rosary_guide_for_beginners/
+Prayer sequence adapted from [“Rosary guide for beginners”](https://www.reddit.com/r/Catholicism/comments/1khd8sn/rosary_guide_for_beginners/), posted by u/Suboptimal_Username on r/Catholicism.
