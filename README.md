@@ -103,6 +103,10 @@ The program follows this weekly schedule using your computer’s local date.
 | Wednesday and Sunday | Glorious |
 | Thursday | Luminous |
 
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
 ---
 
 Prayer sequence adapted from [“Rosary guide for beginners”](https://www.reddit.com/r/Catholicism/comments/1khd8sn/rosary_guide_for_beginners/), posted by u/Suboptimal_Username on r/Catholicism.
