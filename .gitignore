@@ -1,0 +1,11 @@
+# Compiled program
+rosary
+
+# Object files
+*.o
+
+# Editor workspace settings
+.vscode/
+
+# macOS metadata
+.DS_Store
