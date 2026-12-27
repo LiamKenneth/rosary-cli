@@ -1,4 +1,5 @@
 #include "prayers.h"
+#include "audio.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -105,8 +106,10 @@ static void wait_for_enter(void) {
 static void hail_mary(int bead_count) {
   display_prayer(HAIL_MARY);
   for (int i = 1; i <= bead_count; i++) {
-    track_prayer_count(bead_count, i);
+
     wait_for_enter();
+    track_prayer_count(bead_count, i);
+    play_bell();
   }
 }
 
